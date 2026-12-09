@@ -1,0 +1,6 @@
+{
+  "name": "Csornai Városi Művelődési Központ",
+  "description": "Minimalista, editorial stílusú bemutatkozó oldal a Csornai Városi Művelődési Központ programjaival és elérhetőségeivel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

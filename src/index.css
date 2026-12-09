@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --color-canvas-deep: #131715;
+  --color-canvas-forest: #1d2420;
+  --color-ink-warm: #f6f4ef;
+  --color-sand-gold: #dcc69c;
+}
+
+/* ==========================================================================
+   CSORNAI VÁROSI MŰVELŐDÉSI KÖZPONT — EDITORIAL STÍLUS ÉS FILMES ANIMÁCIÓK
+   Minden animáció kizárólag GPU-gyorsított (transform, opacity) tulajdonságokat
+   használ a teljesen rángatásmentes, vajpuha mozgás érdekében.
+   ========================================================================== */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #131715;
+    color: #f6f4ef;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: linear-gradient(155deg, #131715 0%, #171d1a 46%, #1d2420 100%);
+    min-height: 100vh;
+  }
+}
+
+/* 1. Ultra-smooth Ken Burns effekt: nagyon lassú, folyamatos közelítés és enyhe
+   oldalirányú úszás rángatás nélküli oda-vissza (alternate) ciklussal. */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0.6%, 0.4%, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-0.6%, -0.35%, 0);
+  }
+  100% {
+    transform: scale(1.105) translate3d(-1.25%, 0.35%, 0);
+  }
+}
+
+/* 2. Meleg napfény- / reflektor-pászma: lassan, folyamatosan vonul végig az
+   épület felső szintjétől a bejárat irányába. */
+@keyframes facadeSunlightSweep {
+  0% {
+    transform: translate3d(0, -78%, 0) rotate(-6deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(0, 145%, 0) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+/* Finom, másodlagos szórt napfény-fátyol a mélység és természetesség fokozására */
+@keyframes facadeAmbientGlow {
+  0% {
+    transform: translate3d(0, -60%, 0) rotate(-4deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  64% {
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(0, 130%, 0) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+/* Finom beúszó megjelenés a hero szöveges réteghez */
+@keyframes editorialReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: heroKenBurns 28s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-origin: 42% 45%;
+}
+
+.animate-sunlight-sweep {
+  animation: facadeSunlightSweep 11.5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.animate-sunlight-ambient {
+  animation: facadeAmbientGlow 11.5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  animation-delay: -0.9s;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Észrevétlen alfa-maszk: a kép széle teljesen illesztésmentesen olvad bele
+   a mögötte lévő antracit-erdőzöld színátmenetbe (mobilon alul, desktopon balról). */
+.hero-photo-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.62) 78%,
+    rgba(0, 0, 0, 0.16) 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.62) 78%,
+    rgba(0, 0, 0, 0.16) 92%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-photo-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.05) 7%,
+      rgba(0, 0, 0, 0.28) 16%,
+      rgba(0, 0, 0, 0.68) 27%,
+      rgba(0, 0, 0, 0.94) 37%,
+      #000 46%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.05) 7%,
+      rgba(0, 0, 0, 0.28) 16%,
+      rgba(0, 0, 0, 0.68) 27%,
+      rgba(0, 0, 0, 0.94) 37%,
+      #000 46%
+    );
+  }
+}
+
+.animate-editorial-reveal {
+  animation: editorialReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-editorial-reveal-delay-1 {
+  animation: editorialReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.animate-editorial-reveal-delay-2 {
+  animation: editorialReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+
+.animate-editorial-reveal-delay-3 {
+  animation: editorialReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) 330ms both;
+}
+
+/* Akadálymentesség: csökkentett mozgás beállítás esetén a filmes animációk megállnak */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ken-burns,
+  .animate-sunlight-sweep,
+  .animate-sunlight-ambient,
+  .animate-editorial-reveal,
+  .animate-editorial-reveal-delay-1,
+  .animate-editorial-reveal-delay-2,
+  .animate-editorial-reveal-delay-3 {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

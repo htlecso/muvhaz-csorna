@@ -21,16 +21,23 @@ test('formatMailtoHref trims whitespace and validates @ presence', () => {
 
 test('formatProgramAriaDate composes a readable Hungarian schedule label', () => {
   const formatted = formatProgramAriaDate(FEATURED_PROGRAMS[0]);
-  assert.match(formatted, /december 13\./);
-  assert.match(formatted, /17:00/);
+  assert.match(formatted, /december 12\./);
+  assert.match(formatted, /10:00/);
 });
 
-test('default siteConfig passes editorial validation with only real event and Facebook-only social link', () => {
+test('default siteConfig passes editorial validation with all 3 real events and Facebook-only social link', () => {
   const result = validateEditorialData(HERO_IMAGE.src, FEATURED_PROGRAMS, CONTACT_INFO);
   assert.equal(result.valid, true, result.errors.join('; '));
-  assert.equal(FEATURED_PROGRAMS.length, 1);
-  assert.equal(FEATURED_PROGRAMS[0].venue, 'Zenepavilon');
-  assert.ok(FEATURED_PROGRAMS[0].posterSrc);
+  assert.equal(FEATURED_PROGRAMS.length, 3);
+  assert.equal(FEATURED_PROGRAMS[0].venue, 'Városháza előtti tér');
+  assert.equal(FEATURED_PROGRAMS[1].venue, 'Zenepavilon');
+  assert.equal(
+    FEATURED_PROGRAMS[2].ticketUrl,
+    'https://www.tixa.hu/mihangunkmelyebb-csorna'
+  );
+  for (const item of FEATURED_PROGRAMS) {
+    assert.ok(item.posterSrc, `Missing posterSrc for ${item.id}`);
+  }
   assert.equal(CONTACT_INFO.address, '9300 Csorna, Szent István tér 36.');
   assert.equal(CONTACT_INFO.phoneDisplay, '96/261-251');
   assert.equal(CONTACT_INFO.email, 'muvhaz@csorna.hu');

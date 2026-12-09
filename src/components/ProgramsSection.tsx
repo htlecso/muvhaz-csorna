@@ -37,7 +37,7 @@ export function ProgramsSection() {
         <div className="flex flex-col justify-between gap-4 pb-12 sm:flex-row sm:items-end lg:pb-14">
           <div>
             <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#dcc69c]">
-              Kiemelt esemény
+              Kiemelt események
             </p>
             <h2
               id="programok-cim"
@@ -131,7 +131,21 @@ export function ProgramsSection() {
                         </p>
                       )}
 
-                      <div className="mt-7 flex flex-wrap items-center gap-5">
+                      <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                        {program.ticketUrl && (
+                          <a
+                            href={program.ticketUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#dcc69c] bg-[#dcc69c]/14 px-5 py-2 text-xs font-medium tracking-[0.14em] uppercase text-[#f6f4ef] transition-colors duration-200 hover:bg-[#dcc69c]/24 hover:text-[#ffffff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dcc69c] whitespace-nowrap"
+                          >
+                            <span>{program.ticketUrlLabel || 'Online jegyvásárlás'}</span>
+                            <span aria-hidden="true" className="text-[#dcc69c]">
+                              ↗
+                            </span>
+                          </a>
+                        )}
+
                         <button
                           type="button"
                           aria-expanded={isExpanded}

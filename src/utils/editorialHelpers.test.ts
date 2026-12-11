@@ -22,25 +22,38 @@ test('formatMailtoHref trims whitespace and validates @ presence', () => {
 test('formatProgramAriaDate composes a readable Hungarian schedule label', () => {
   const formatted = formatProgramAriaDate(FEATURED_PROGRAMS[0]);
   assert.match(formatted, /december 12\./);
-  assert.match(formatted, /10:00/);
+  assert.match(formatted, /19:00/);
 });
 
-test('default siteConfig passes editorial validation with all 3 real events and Facebook-only social link', () => {
+test('default siteConfig passes editorial validation with 7 real events, no ice rink, and updated opening hours', () => {
   const result = validateEditorialData(HERO_IMAGE.src, FEATURED_PROGRAMS, CONTACT_INFO);
   assert.equal(result.valid, true, result.errors.join('; '));
-  assert.equal(FEATURED_PROGRAMS.length, 3);
-  assert.equal(FEATURED_PROGRAMS[0].venue, 'Városháza előtti tér');
-  assert.equal(FEATURED_PROGRAMS[1].venue, 'Zenepavilon');
+  assert.equal(FEATURED_PROGRAMS.length, 7);
   assert.equal(
-    FEATURED_PROGRAMS[2].ticketUrl,
-    'https://www.tixa.hu/mihangunkmelyebb-csorna'
+    FEATURED_PROGRAMS.some((item) => item.id.includes('jegpalya')),
+    false
   );
+
+  const expectedFacebookUrls = [
+    'https://www.facebook.com/events/1464850315733858',
+    'https://www.facebook.com/events/1131186673218579',
+    'https://www.facebook.com/events/2301015817141447',
+    'https://www.facebook.com/events/1719145786495946',
+    'https://www.facebook.com/events/1123066330625786',
+  ];
+  const actualFacebookUrls = FEATURED_PROGRAMS.map((p) => p.facebookEventUrl).filter(Boolean);
+  for (const url of expectedFacebookUrls) {
+    assert.ok(actualFacebookUrls.includes(url), `Missing Facebook event URL: ${url}`);
+  }
+
   for (const item of FEATURED_PROGRAMS) {
     assert.ok(item.posterSrc, `Missing posterSrc for ${item.id}`);
   }
+
   assert.equal(CONTACT_INFO.address, '9300 Csorna, Szent István tér 36.');
   assert.equal(CONTACT_INFO.phoneDisplay, '96/261-251');
   assert.equal(CONTACT_INFO.email, 'muvhaz@csorna.hu');
+  assert.equal(CONTACT_INFO.openingNote, 'Ügyfélszolgálat és jegypénztár: H–P 08:00–15:30');
   assert.equal(CONTACT_INFO.socials.length, 1);
   assert.equal(CONTACT_INFO.socials[0].name, 'Facebook');
   assert.equal(CONTACT_INFO.socials[0].url, 'https://www.facebook.com/muvhazcsorna');

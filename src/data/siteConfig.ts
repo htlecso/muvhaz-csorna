@@ -5,7 +5,7 @@
  * Ebben a fájlban egyetlen helyen módosíthatók:
  *  1. A nyitókép elérési útja (alapértelmezett csatolt épületfotó: muvhaz-csorna.jpg)
  *  2. A nyitószekció szövegei
- *  3. Az aktuális valós programok (időrendben, plakáttal és jegylinkkel)
+ *  3. Az aktuális valós programok (időrendben, plakáttal, jegy- és Facebook-linkkel)
  *  4. Az intézmény elérhetőségei és hivatalos Facebook-oldala
  */
 
@@ -26,7 +26,7 @@ export interface ProgramItem {
   description: string;
   /** Opcionális kiegészítő programsor (pl. kapcsolódó vásár vagy jegyinformáció) */
   companionNote?: string;
-  /** Kezdési időpont (pl. "10:00") */
+  /** Kezdési időpont (pl. "19:00") */
   time: string;
   /** Helyszín */
   venue: string;
@@ -36,10 +36,14 @@ export interface ProgramItem {
   ticketUrl?: string;
   /** Opcionális jegyvásárlási gomb felirata */
   ticketUrlLabel?: string;
-  /** Opcionális eseményplakát elérési útja */
+  /** Opcionális Facebook-esemény hivatkozás */
+  facebookEventUrl?: string;
+  /** Opcionális eseményplakát / borítókép elérési útja */
   posterSrc?: string;
   /** Opcionális eseményplakát akadálymentes leírása */
   posterAlt?: string;
+  /** Kép tájolása a harmonikus megjelenítéshez */
+  posterOrientation?: 'portrait' | 'landscape';
 }
 
 export interface SocialLink {
@@ -83,27 +87,28 @@ export const HERO_CONTENT = {
 };
 
 /* ----------------------------------------------------------------------------
-   3. AKTUÁLIS PROGRAMOK (csak valós, megadott események időrendben)
+   3. AKTUÁLIS PROGRAMOK (valós, megadott események időrendben)
    ---------------------------------------------------------------------------- */
 export const FEATURED_PROGRAMS: ProgramItem[] = [
   {
-    id: 'szintetikus-jegpalya-megnyito-2026',
-    category: 'Téli élmény',
+    id: 'meteorock-unnepi-jotekonysagi-koncert-2026',
+    category: 'Jótékonysági koncert',
     day: '12',
     month: 'december',
     yearAndWeekday: '2026 · szombat',
-    title: 'Szintetikus jégpálya — Ünnepélyes megnyitó',
+    title: 'MeteoRock Ünnepi jótékonysági koncert',
     description:
-      'Lokálpatrióta vállalkozók összefogásával szintetikus jégpálya nyílik a Városháza előtti téren. A megnyitón a gyerekeknek kis meglepetéssel is készülünk! Találkozzunk a pályán, és szerezzünk együtt felejthetetlen téli élményeket Csornán.',
-    companionNote:
-      'Nyitvatartás: december 12. – január 17-ig · Köszönjük a Suzuki Molnárnak, Funtek Józsefnek, Petes Károlynak és Varga Péternek!',
-    time: '10:00',
-    venue: 'Városháza előtti tér',
+      'A MeteoRock zenekar idei ingyenes szezonzáró ünnepi koncertje a jótékonyság jegyében, Kéry Mónika megsegítéséhez.',
+    companionNote: 'Ingyenes jótékonysági koncert · Kéry Mónika megsegítéséhez',
+    time: '19:00',
+    venue: 'Városi Művelődési Központ, Csorna',
     ticketNote:
-      'Köszönjük a Suzuki Molnárnak, Funtek Józsefnek, Petes Károlynak és Varga Péternek, hogy hozzájárultak a kezdeményezés megvalósításához! Jegyárak: felnőtt 1000 Ft, diák 500 Ft, korcsolyakölcsönzés 1000 Ft/pár (6 éves kor alatt ingyenes, saját jégkorcsolyával is használható). Hétvégén és tanítási szünetben 10:00–20:00, iskolaidőben hétfőtől péntekig 14:15–19:45 között várja a korcsolyázókat.',
-    posterSrc: '/assets/aistudio/jegpalya_5721cf38.jpeg',
+      'A belépés ingyenes. A koncert a jótékonyság jegyében, Kéry Mónika megsegítéséért kerül megrendezésre a Városi Művelődési Központ Csorna és a MeteoRock zenekar szervezésében.',
+    facebookEventUrl: 'https://www.facebook.com/events/1464850315733858',
+    posterSrc: '/assets/events/fb_1464850315733858.jpg',
     posterAlt:
-      'Szintetikus Jégpálya Csornán eseményplakát — megnyitó december 12., szombat 10:00, Városháza előtti tér',
+      'MeteoRock Ünnepi jótékonysági koncert plakát — 2026. december 12. szombat 19:00, Városi Művelődési Központ Csorna',
+    posterOrientation: 'landscape',
   },
   {
     id: 'iii-adventi-gyertyagyujtas-2026',
@@ -123,6 +128,7 @@ export const FEATURED_PROGRAMS: ProgramItem[] = [
       '/assets/aistudio/939636900_1798507135614617_980362656905852108_n_dae31a27.jpg',
     posterAlt:
       'Csornai Advent 2026 — III. gyertyagyújtás eseményplakát, december 13. vasárnap 17 óra, Zenepavilon',
+    posterOrientation: 'portrait',
   },
   {
     id: 'aradi-varga-show-a-mi-hangunk-melyebb-2027',
@@ -137,12 +143,102 @@ export const FEATURED_PROGRAMS: ProgramItem[] = [
     time: '19:00',
     venue: 'Városi Művelődési Központ, Csorna',
     ticketNote:
-      'Belépőjegyek online a Tixa rendszerében, valamint személyesen a Csornai Városi Művelődési Központ jegypénztárában válthatók.',
+      'Belépőjegyek online a Tixa rendszerében, valamint személyesen a Csornai Városi Művelődési Központ jegypénztárában válthatók (H–P 08:00–15:30).',
     ticketUrl: 'https://www.tixa.hu/mihangunkmelyebb-csorna',
     ticketUrlLabel: 'Online jegyvásárlás',
     posterSrc: '/assets/aistudio/aradi-varga_duo_8a523742.jpg',
     posterAlt:
       'A mi hangunk mélyebb — új Aradi Varga Show plakát, Csorna Városi Művelődési Központ, 2027. január 16. szombat 19:00',
+    posterOrientation: 'portrait',
+  },
+  {
+    id: 'a-sziv-utjai-kiallitas-konyvbemutato-2027',
+    category: 'Kiállítás · Könyvbemutató',
+    day: '05',
+    month: 'február',
+    yearAndWeekday: '2027 · péntek',
+    title: 'A Szív Útjai — kiállításmegnyitó, könyvbemutató és felolvasóest',
+    description:
+      'Kozma Alexandra Victoria első egyéni festménykiállítása, valamint A Szív Útja című könyv magyar nyelvű megjelenésének bemutatója és felolvasóestje Csornán.',
+    companionNote: 'Időtartam: 17:00–18:30',
+    time: '17:00',
+    venue: 'Városi Művelődési Központ, Csorna',
+    ticketNote:
+      'Különleges irodalmi és képzőművészeti este, ahol A Szív Útja magyar nyelvű kiadása és az általa inspirált A Szív Útjai festménykollekció egyszerre mutatkozik be.',
+    facebookEventUrl: 'https://www.facebook.com/events/1131186673218579',
+    posterSrc: '/assets/events/fb_1131186673218579.jpg',
+    posterAlt:
+      'A Szív Útjai kiállításmegnyitó, könyvbemutató és felolvasóest Csornán — 2027. február 5. péntek 17:00',
+    posterOrientation: 'landscape',
+  },
+  {
+    id: 'susu-a-sarkany-kalandjai-2027',
+    category: 'Zenés mesejáték',
+    day: '07',
+    month: 'február',
+    yearAndWeekday: '2027 · vasárnap',
+    title: 'SÜSÜ, a sárkány kalandjai',
+    description:
+      'Csukás István és Bergendy István kedvenc meséje nagyszínházi forgó díszlettel, szemkápráztató jelmezekkel, 2 méteres Süsüvel és eredeti, újrahangszerelt zenével.',
+    companionNote: 'Jegyár: 5 900 Ft (2 éves korig ölben ülve ingyenes) · 16:00–17:30',
+    time: '16:00',
+    venue: 'Városi Művelődési Központ, Csorna',
+    ticketNote:
+      'A Gerbo Produkció előadása 5–12 éveseknek ajánlott. Jegyár gyermeknek és felnőttnek egységesen 5 900 Ft; 2 éves korig ölben ülve ingyenes. Online jegyvásárlás a Jegy.hu oldalon, személyesen a VMK jegypénztárában (H–P 08:00–15:30).',
+    ticketUrl:
+      'https://www.jegy.hu/program/susu-a-sarkany-kalandjai-zenes-mesejatek-201147/1550160',
+    ticketUrlLabel: 'Online jegyvásárlás',
+    facebookEventUrl: 'https://www.facebook.com/events/2301015817141447',
+    posterSrc: '/assets/events/fb_2301015817141447.jpg',
+    posterAlt:
+      'SÜSÜ, a sárkány kalandjai — zenés mesejáték plakát, 2027. február 7. vasárnap 16:00, Városi Művelődési Központ Csorna',
+    posterOrientation: 'landscape',
+  },
+  {
+    id: 'fulop-viktor-onallo-estje-bolcsek-teglaja-2027',
+    category: 'Dumaszínház · Humor',
+    day: '13',
+    month: 'február',
+    yearAndWeekday: '2027 · szombat',
+    title: 'Fülöp Viktor önálló estje — Bölcsek téglája',
+    description:
+      'Fülöp Viktor „Bölcsek téglája” című önálló stand-up estje Csornán, a Dumaszínház szervezésében. Műsorvezető: Csenki Attila.',
+    companionNote: 'Műsorvezető: Csenki Attila',
+    time: '18:00',
+    venue: 'Városi Művelődési Központ, Csorna',
+    ticketNote:
+      'Az előadás egy fergeteges humorú nyomozás a mindennapi „főurak” — karbantartók, burkolók, fűtésszerelők és ingatlanosok — világában. Jegyek online a Dumaszínház Jegy.hu felületén válthatók.',
+    ticketUrl:
+      'https://dumaszinhaz.jegy.hu/program/bolcsek-teglaja-fulop-viktor-onallo-estje-musorvezeto-csenki-attila-200534/1541759',
+    ticketUrlLabel: 'Online jegyvásárlás',
+    facebookEventUrl: 'https://www.facebook.com/events/1719145786495946',
+    posterSrc: '/assets/events/fb_1719145786495946.jpg',
+    posterAlt:
+      'Fülöp Viktor önálló estje Csornán (Mv. Csenki Attila) — 2027. február 13. szombat 18:00',
+    posterOrientation: 'landscape',
+  },
+  {
+    id: 'mosolyorszag-kiralynoje-operett-2027',
+    category: 'Operett · Színház',
+    day: '14',
+    month: 'február',
+    yearAndWeekday: '2027 · vasárnap',
+    title: 'Mosolyország királynője — operett',
+    description:
+      'A legendás Németh Marika életét színpadra álmodó kétfelvonásos új magyar operett komédia, Kálmán Imre és Lehár Ferenc legszebb slágereivel.',
+    companionNote: 'Mosoly Muzsika Produkció — Nagy Ibolya énekesnővel · 15:00–17:15',
+    time: '15:00',
+    venue: 'Városi Művelődési Központ, Csorna',
+    ticketNote:
+      'A kétfelvonásos operett Németh Marika születésének 100., halálának 30. évfordulója alkalmából készült. Jegyek online a Jegy.hu oldalon és személyesen a Városi Művelődési Központban válthatók.',
+    ticketUrl:
+      'https://nagyibolya.jegy.hu/program/kalman-lehar-pozsgai-mosolyorszag-kiralynoje-198205/1514245',
+    ticketUrlLabel: 'Online jegyvásárlás',
+    facebookEventUrl: 'https://www.facebook.com/events/1123066330625786',
+    posterSrc: '/assets/events/fb_1123066330625786.jpg',
+    posterAlt:
+      'Mosolyország királynője operett plakát — 2027. február 14. vasárnap 15:00, Városi Művelődési Központ Csorna',
+    posterOrientation: 'landscape',
   },
 ];
 
@@ -157,7 +253,7 @@ export const CONTACT_INFO: ContactInfo = {
   phoneDisplay: '96/261-251',
   phoneDialNumber: '+36 96 261 251',
   email: 'muvhaz@csorna.hu',
-  openingNote: 'Ügyfélszolgálat és jegypénztár: H–P 9:00–17:00',
+  openingNote: 'Ügyfélszolgálat és jegypénztár: H–P 08:00–15:30',
   socials: [
     {
       name: 'Facebook',

@@ -131,7 +131,7 @@ export function ProgramsSection() {
                         </p>
                       )}
 
-                      <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                      <div className="mt-7 flex flex-wrap items-center gap-3">
                         {program.ticketUrl && (
                           <a
                             href={program.ticketUrl}
@@ -146,12 +146,26 @@ export function ProgramsSection() {
                           </a>
                         )}
 
+                        {program.facebookEventUrl && (
+                          <a
+                            href={program.facebookEventUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#dcc69c]/45 bg-transparent px-5 py-2 text-xs font-normal tracking-[0.14em] uppercase text-[#f6f4ef] transition-colors duration-200 hover:border-[#dcc69c] hover:bg-[#dcc69c]/10 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c] whitespace-nowrap"
+                          >
+                            <span>Facebook esemény</span>
+                            <span aria-hidden="true" className="text-[#dcc69c]">
+                              ↗
+                            </span>
+                          </a>
+                        )}
+
                         <button
                           type="button"
                           aria-expanded={isExpanded}
                           aria-controls={detailsPanelId}
                           onClick={() => toggleProgram(program.id)}
-                          className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#dcc69c]/40 px-5 py-2 text-xs font-normal tracking-[0.14em] uppercase text-[#f6f4ef] transition-colors duration-200 hover:border-[#dcc69c] hover:bg-[#dcc69c]/10 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c] cursor-pointer whitespace-nowrap"
+                          className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#dcc69c]/32 px-5 py-2 text-xs font-normal tracking-[0.14em] uppercase text-[#f6f4ef]/88 transition-colors duration-200 hover:border-[#dcc69c] hover:bg-[#dcc69c]/10 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c] cursor-pointer whitespace-nowrap"
                         >
                           <span>{isExpanded ? 'Részletek elrejtése' : 'További részletek'}</span>
                           <span aria-hidden="true" className="text-sm leading-none text-[#dcc69c]">
@@ -184,14 +198,18 @@ export function ProgramsSection() {
                     )}
                   </div>
 
-                  {/* Jobb oldal: Nagy méretű alapértelmezett eseményplakát (kattintásra teljes képernyős nagyítás) */}
+                  {/* Jobb oldal: Nagy méretű alapértelmezett eseményplakát / borítókép */}
                   {hasPoster && program.posterSrc && (
                     <div className="flex justify-center lg:col-span-5 lg:justify-end">
                       <button
                         type="button"
                         onClick={() => setActivePoster(program)}
                         aria-label={`Plakát megtekintése teljes méretben: ${program.title}`}
-                        className="group/poster flex w-full max-w-[400px] flex-col items-start gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dcc69c] sm:max-w-[430px] lg:max-w-[440px] lg:items-end cursor-pointer"
+                        className={`group/poster flex w-full flex-col items-start gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dcc69c] lg:items-end cursor-pointer ${
+                          program.posterOrientation === 'landscape'
+                            ? 'max-w-[500px] lg:max-w-[520px]'
+                            : 'max-w-[400px] sm:max-w-[430px] lg:max-w-[440px]'
+                        }`}
                       >
                         <span className="block w-full overflow-hidden border border-[#dcc69c]/32 bg-[#131715] p-2 shadow-2xl transition-colors duration-200 group-hover/poster:border-[#dcc69c]/80">
                           <img

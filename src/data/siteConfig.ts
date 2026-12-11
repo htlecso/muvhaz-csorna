@@ -240,6 +240,28 @@ export const FEATURED_PROGRAMS: ProgramItem[] = [
       'Mosolyország királynője operett plakát — 2027. február 14. vasárnap 15:00, Városi Művelődési Központ Csorna',
     posterOrientation: 'landscape',
   },
+  {
+    id: 'apostol-55-jubileumi-koncert-2027',
+    category: 'Jubileumi koncert',
+    day: '10',
+    month: 'március',
+    yearAndWeekday: '2027 · szerda',
+    title: 'Apostol 55 — Jubileumi Koncert',
+    description:
+      'Az Apostol együttes 55 éves jubileumi koncertje Csornán, a Városi Művelődési Központ színpadán.',
+    companionNote: 'Elővételi jegyár: 8 000 Ft · 19:00–21:00',
+    time: '19:00',
+    venue: 'Városi Művelődési Központ, Csorna',
+    ticketNote:
+      'Jegyek online kaphatók a Funcode rendszerében (elővételben 8 000 Ft). Szervezők: BerettyóRendezvény és Városi Művelődési Központ Csorna (Szent István tér 36.).',
+    ticketUrl: 'https://nagytamasev.funcode.hu/events/189618',
+    ticketUrlLabel: 'Online jegyvásárlás',
+    facebookEventUrl: 'https://www.facebook.com/events/1545812467371563',
+    posterSrc: '/assets/events/fb_1545812467371563.jpg',
+    posterAlt:
+      'Apostol 55 Jubileumi Koncert plakát — 2027. március 10. szerda 19:00, Városi Művelődési Központ Csorna',
+    posterOrientation: 'portrait',
+  },
 ];
 
 /* ----------------------------------------------------------------------------

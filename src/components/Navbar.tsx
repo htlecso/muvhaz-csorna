@@ -1,11 +1,25 @@
 import { CONTACT_INFO } from '../data/siteConfig';
 import { scrollToSectionById } from '../utils/editorialHelpers';
+import type { ProgramViewTab } from './ProgramsSection';
 import { FacebookIcon } from './SocialIcons';
 
-export function Navbar() {
+interface NavbarProps {
+  activeProgramTab: ProgramViewTab;
+  onSelectProgramTab: (tab: ProgramViewTab) => void;
+}
+
+export function Navbar({ activeProgramTab, onSelectProgramTab }: NavbarProps) {
   const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     event.preventDefault();
     scrollToSectionById(sectionId);
+  };
+
+  const handleProgramTabNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    tab: ProgramViewTab
+  ) => {
+    event.preventDefault();
+    onSelectProgramTab(tab);
   };
 
   return (
@@ -30,15 +44,26 @@ export function Navbar() {
         >
           <a
             href="#programok"
-            onClick={(e) => handleNavClick(e, 'programok')}
-            className="relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c]"
+            onClick={(e) => handleProgramTabNavClick(e, 'upcoming')}
+            className={`relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c] ${
+              activeProgramTab === 'upcoming' ? 'text-[#f6f4ef]' : 'text-[#f6f4ef]/80'
+            }`}
           >
             Programok
           </a>
           <a
+            href="#archivum"
+            onClick={(e) => handleProgramTabNavClick(e, 'archive')}
+            className={`relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c] ${
+              activeProgramTab === 'archive' ? 'text-[#dcc69c]' : 'text-[#f6f4ef]/80'
+            }`}
+          >
+            Archívum
+          </a>
+          <a
             href="#elerhetoseg"
             onClick={(e) => handleNavClick(e, 'elerhetoseg')}
-            className="relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c]"
+            className="relative py-2 whitespace-nowrap shrink-0 text-[#f6f4ef]/80 transition-colors duration-200 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c]"
           >
             Elérhetőség
           </a>

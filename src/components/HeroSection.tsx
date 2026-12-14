@@ -7,7 +7,11 @@ import {
   lerp,
 } from '../utils/parallaxMath';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onOpenUpcomingPrograms?: () => void;
+}
+
+export function HeroSection({ onOpenUpcomingPrograms }: HeroSectionProps) {
   const [imageError, setImageError] = useState(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -160,6 +164,10 @@ export function HeroSection() {
   }, []);
 
   const handleScrollToPrograms = () => {
+    if (onOpenUpcomingPrograms) {
+      onOpenUpcomingPrograms();
+      return;
+    }
     scrollToSectionById('programok');
   };
 

@@ -20,6 +20,8 @@ export interface ProgramItem {
   month: string;
   /** Év és hét napja (pl. "2026 · szombat") */
   yearAndWeekday: string;
+  /** Opcionális ISO dátum (pl. "2026-12-20T17:00") — hiányában a magyar dátummezőkből számolódik */
+  isoDate?: string;
   /** Esemény címe */
   title: string;
   /** Rövid leírás */

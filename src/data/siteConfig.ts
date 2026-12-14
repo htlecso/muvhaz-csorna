@@ -36,8 +36,10 @@ export interface ProgramItem {
   ticketUrl?: string;
   /** Opcionális jegyvásárlási gomb felirata */
   ticketUrlLabel?: string;
-  /** Opcionális Facebook-esemény hivatkozás */
+  /** Opcionális Facebook-esemény vagy bejegyzés hivatkozás */
   facebookEventUrl?: string;
+  /** Opcionális Facebook gomb felirata (alapértelmezett: "Facebook esemény") */
+  facebookEventLabel?: string;
   /** Opcionális eseményplakát / borítókép elérési útja */
   posterSrc?: string;
   /** Opcionális eseményplakát akadálymentes leírása */
@@ -128,6 +130,28 @@ export const FEATURED_PROGRAMS: ProgramItem[] = [
       '/assets/aistudio/939636900_1798507135614617_980362656905852108_n_dae31a27.jpg',
     posterAlt:
       'Csornai Advent 2026 — III. gyertyagyújtás eseményplakát, december 13. vasárnap 17 óra, Zenepavilon',
+    posterOrientation: 'portrait',
+  },
+  {
+    id: 'iv-adventi-gyertyagyujtas-2026',
+    category: 'Csornai Advent',
+    day: '20',
+    month: 'december',
+    yearAndWeekday: '2026 · vasárnap',
+    title: '4. adventi gyertyagyújtás',
+    description:
+      '„Meghitt karácsonyi dallamok rézfúvós hangszereken” — A Christmas Turné Band koncertje a Zenepavilonban.',
+    companionNote: '14–19-ig: adventi vásár a Zenepavilon környékén',
+    time: '17:00',
+    venue: 'Zenepavilon',
+    ticketNote:
+      '15 órától kézműves foglalkozás és papírszínház várja a gyerekeket, családokat a Városi Művelődési Központban. Ünnepi szónok: Winkler Zsolt plébános. 14–19 óráig adventi vásár a Zenepavilon környékén.',
+    facebookEventUrl:
+      'https://www.facebook.com/photo/?fbid=1806117294853601&set=a.501609855304358',
+    facebookEventLabel: 'Facebook bejegyzés',
+    posterSrc: '/assets/events/fb_1806117294853601.jpg',
+    posterAlt:
+      'Csornai Advent 2026 — 4. gyertyagyújtás plakát, december 20. vasárnap 17 óra, A Christmas Turné Band koncertje a Zenepavilonban',
     posterOrientation: 'portrait',
   },
   {
@@ -238,6 +262,28 @@ export const FEATURED_PROGRAMS: ProgramItem[] = [
     posterSrc: '/assets/events/fb_1123066330625786.jpg',
     posterAlt:
       'Mosolyország királynője operett plakát — 2027. február 14. vasárnap 15:00, Városi Művelődési Központ Csorna',
+    posterOrientation: 'landscape',
+  },
+  {
+    id: 'peter-sramek-jojj-velem-valentin-napi-turne-2027',
+    category: 'Valentin-napi koncert',
+    day: '19',
+    month: 'február',
+    yearAndWeekday: '2027 · péntek',
+    title: 'Peter Srámek — Jöjj velem! Valentin-napi turné',
+    description:
+      'Peter Šrámek élő zenekaros Valentin-napi nagykoncertje Csornán: az RTL+ „A Király” filmzenei album saját dalai mellett Zámbó Jimmy legnépszerűbb slágerei is felcsendülnek vendégművészek közreműködésével.',
+    companionNote: 'Kapunyitás: 18:00 · Jegyek 12 900 Ft-tól',
+    time: '19:00',
+    venue: 'Városi Művelődési Központ, Csorna',
+    ticketNote:
+      'A Mistral Music bemutatja: romantikus, nosztalgikus élő zenekaros est a Valentin-nap hangulatában. Kapunyitás 18:00, kezdés 19:00. Jegyek online a Jegyshop rendszerében válthatók (Bronz 12 900 Ft, Silver 14 300 Ft, Gold 15 700 Ft).',
+    ticketUrl: 'https://jegyshop.com/e/peter-sramek-jojj-velem-csorna',
+    ticketUrlLabel: 'Online jegyvásárlás',
+    facebookEventUrl: 'https://www.facebook.com/events/1186175503985407',
+    posterSrc: '/assets/events/fb_1186175503985407.jpg',
+    posterAlt:
+      'Peter Srámek — Jöjj velem! Valentin-napi élő nagykoncert plakát, 2027. február 19. péntek 19:00, Csorna VMK',
     posterOrientation: 'landscape',
   },
   {

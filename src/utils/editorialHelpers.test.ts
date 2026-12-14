@@ -25,10 +25,10 @@ test('formatProgramAriaDate composes a readable Hungarian schedule label', () =>
   assert.match(formatted, /19:00/);
 });
 
-test('default siteConfig passes editorial validation with 8 real events, no ice rink, and updated opening hours', () => {
+test('default siteConfig passes editorial validation with 10 real events, no ice rink, and updated opening hours', () => {
   const result = validateEditorialData(HERO_IMAGE.src, FEATURED_PROGRAMS, CONTACT_INFO);
   assert.equal(result.valid, true, result.errors.join('; '));
-  assert.equal(FEATURED_PROGRAMS.length, 8);
+  assert.equal(FEATURED_PROGRAMS.length, 10);
   assert.equal(
     FEATURED_PROGRAMS.some((item) => item.id.includes('jegpalya')),
     false
@@ -36,10 +36,12 @@ test('default siteConfig passes editorial validation with 8 real events, no ice 
 
   const expectedFacebookUrls = [
     'https://www.facebook.com/events/1464850315733858',
+    'https://www.facebook.com/photo/?fbid=1806117294853601&set=a.501609855304358',
     'https://www.facebook.com/events/1131186673218579',
     'https://www.facebook.com/events/2301015817141447',
     'https://www.facebook.com/events/1719145786495946',
     'https://www.facebook.com/events/1123066330625786',
+    'https://www.facebook.com/events/1186175503985407',
     'https://www.facebook.com/events/1545812467371563',
   ];
   const actualFacebookUrls = FEATURED_PROGRAMS.map((p) => p.facebookEventUrl).filter(Boolean);

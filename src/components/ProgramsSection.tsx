@@ -153,7 +153,7 @@ export function ProgramsSection() {
                             rel="noopener noreferrer"
                             className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-[#dcc69c]/45 bg-transparent px-5 py-2 text-xs font-normal tracking-[0.14em] uppercase text-[#f6f4ef] transition-colors duration-200 hover:border-[#dcc69c] hover:bg-[#dcc69c]/10 hover:text-[#dcc69c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dcc69c] whitespace-nowrap"
                           >
-                            <span>Facebook esemény</span>
+                            <span>{program.facebookEventLabel || 'Facebook esemény'}</span>
                             <span aria-hidden="true" className="text-[#dcc69c]">
                               ↗
                             </span>
